@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Season Sale | ADEBISI FOODS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-dark: #1a1a1a;
+            --sale-red: #dc3545;
+            --accent-blue: #1f8c2a;
+            /* Glassmorphism Variables */
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-blur: blur(10px);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--primary-dark); 
+        }
+
+        /* Logo Styling */
+        .brand-logo {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Glassmorphism Utility */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        /* A. Header Styling - UNIFORM */
+        .navbar {
+            background: rgba(255, 255, 255, 0.15) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand { font-weight: 800; letter-spacing: -1px; }
+        
+        .search-container {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .cart-badge {
+            font-size: 0.65rem;
+            top: -5px !important;
+            right: -10px !important;
+        }
+
+        /* SALE BANNER */
+        .page-header {
+            background: #000;
+            padding: 100px 0;
+            color: white;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .sale-badge-hero {
+            background: var(--sale-red);
+            padding: 5px 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        /* SIDEBAR STYLE */
+        .filter-header { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 20px; }
+        .filter-group { border-bottom: 1px solid #eee; padding-bottom: 20px; margin-bottom: 20px; }
+        .filter-link { font-size: 0.9rem; color: #666; text-decoration: none; transition: 0.3s; display: block; margin-bottom: 8px; cursor: pointer; }
+        .filter-link:hover, .filter-link.active { color: var(--sale-red); padding-left: 5px; font-weight: 600; }
+
+        /* PRODUCT GRID */
+        .product-card { border: none; background: transparent; transition: all 0.4s ease; margin-bottom: 20px; }
+        .img-wrapper { 
+            position: relative; 
+            overflow: hidden; 
+            border-radius: 8px; 
+            background: #eee;
+            aspect-ratio: 3/4;
+        }
+        .img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); }
+        .product-card:hover img { transform: scale(1.1); }
+
+        /* SALE TAGS */
+        .discount-tag {
+            position: absolute; top: 15px; left: 15px;
+            background: var(--sale-red); color: white;
+            padding: 4px 10px; font-weight: 800; font-size: 0.7rem;
+            border-radius: 4px; z-index: 2;
+        }
+        .price-old { text-decoration: line-through; color: #adb5bd; margin-right: 8px; font-weight: 400; }
+        .price-new { color: var(--sale-red); font-weight: 700; }
+
+        .quick-add {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: rgba(255,255,255,0.95);
+            padding: 15px; transform: translateY(100%);
+            transition: 0.3s ease; text-align: center;
+            font-size: 0.75rem; font-weight: 800;
+            text-transform: uppercase; cursor: pointer; letter-spacing: 1px;
+            z-index: 3;
+        }
+        .product-card:hover .quick-add { transform: translateY(0); }
+
+        /* MOBILE FIX: Show button on mobile without hover */
+        @media (max-width: 991.98px) {
+            .quick-add {
+                transform: translateY(0);
+                background: rgba(255,255,255,0.85);
+                padding: 10px 5px;
+                font-size: 0.65rem;
+            }
+        }
+
+        /* D. Footer Section - UNIFORM */
+        footer {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            color: #adb5bd;
+            padding: 80px 0 30px;
+            margin-top: 5rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        footer h6 { color: white; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        footer a { color: #adb5bd; text-decoration: none; transition: 0.3s; }
+        footer a:hover { color: white; padding-left: 5px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fs-3" href="home.html">
+                <img src="images/logo.png" alt="Logo" class="brand-logo">
+                ADEBISI<span class="text-success">FOODS</span></a>
+            
+            <div class="d-flex align-items-center gap-3 d-lg-none">
+                <a href="cart.html" class="text-dark position-relative">
+                    <i class="bi bi-bag fs-4"></i>
+                    <span class="badge rounded-pill bg-danger cart-badge position-absolute">2</span>
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-semibold text-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="products.html">All Product</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="flour.html">Flour</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="oil.html">Oil</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="garri.html">Garri</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-danger" href="sale.html">Sale</a></li>
+                </ul>
+                
+                <form class="d-flex me-lg-4 search-container" onsubmit="handleGlobalSearch(event)">
+                    <input id="globalSearch" class="form-control rounded-pill bg-light border-0 px-4" type="search" placeholder="Search products..." aria-label="Search">
+                    <button class="btn position-absolute end-0 top-0 border-0" type="submit"><i class="bi bi-search"></i></button>
+                </form>
+
+                <div class="d-none d-lg-flex align-items-center gap-4">
+                    <a href="login.html" class="text-dark fs-5 hover-scale"><i class="bi bi-person"></i></a>
+                    <a href="cart.html" class="text-dark fs-5 position-relative hover-scale">
+                        <i class="bi bi-bag"></i>
+                        <span class="badge rounded-pill bg-danger cart-badge position-absolute">2</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header text-center">
+        <div class="container">
+            <span class="sale-badge-hero mb-3 d-inline-block">Limited Time Only</span>
+            <h1 class="fw-bold display-3">SEASONAL CLEARANCE</h1>
+            <p class="lead text-white-50">Up to 70% off across all categories. Grab it before it's gone.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="row g-5">
+            <aside class="col-lg-3 d-none d-lg-block">
+                <div class="filter-group">
+                    <p class="filter-header">Sale Categories</p>
+                    <a class="filter-link category-trigger active" data-category="all">All Sale</a>
+                    <a class="filter-link category-trigger" data-category="men">Flour</a>
+                    <a class="filter-link category-trigger" data-category="women">Oil</a>
+                    <a class="filter-link category-trigger" data-category="gadgets">Garri</a>
+                </div>
+
+                <div class="filter-group border-0">
+                    <p class="filter-header">Discount Level</p>
+                    <div class="form-check mb-2 small">
+                        <input class="form-check-input discount-filter" type="checkbox" value="30" id="d1">
+                        <label class="form-check-label" for="d1">30% Off or more</label>
+                    </div>
+                    <div class="form-check mb-2 small">
+                        <input class="form-check-input discount-filter" type="checkbox" value="50" id="d2">
+                        <label class="form-check-label" for="d2">50% Off or more</label>
+                    </div>
+                    <div class="form-check mb-2 small">
+                        <input class="form-check-input discount-filter" type="checkbox" value="70" id="d3">
+                        <label class="form-check-label" for="d3">70% Off or more</label>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-5 pb-2 border-bottom">
+                    <span class="small text-muted fw-bold text-uppercase" id="product-count">Showing 3 Products</span>
+                    <select class="form-select w-auto border-0 small fw-bold text-uppercase" id="sortSelect">
+                        <option value="default">Biggest Savings</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                    </select>
+                </div>
+
+                <div class="row g-4" id="product-grid">
+                    <div class="col-6 col-md-4 product-item" data-category="gadgets" data-price="149" data-discount="50">
+                        <div class="product-card">
+                            <div class="img-wrapper">
+                                <span class="discount-tag">-50%</span>
+                                <img src="images/adebisi_ijebu_garri_2.jpg" alt="Garri">
+                                <div class="quick-add" onclick="showQV('Ijebu Garri 2kg', '$149.00', 'adebisi_ijebu_garri_2', '$298.00')">Grab Deal</div>
+                            </div>
+                            <div class="mt-3 text-center">
+                                <h6 class="mb-1 fw-bold">Ijebu Garri 2kg</h6>
+                                <div>
+                                    <span class="price-old">$298.00</span>
+                                    <span class="price-new">$149.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 product-item" data-category="women" data-price="70" data-discount="30">
+                        <div class="product-card">
+                            <div class="img-wrapper">
+                                <span class="discount-tag">-30%</span>
+                                <img src="images/adebisi_palm_oil_2.jpg" alt="Oil">
+                                <div class="quick-add" onclick="showQV('Palm Oil 2kg', '$70.00', 'adebisi_palm_oil_2', '$100.00')">Grab Deal</div>
+                            </div>
+                            <div class="mt-3 text-center">
+                                <h6 class="mb-1 fw-bold">Palm Oil 2kg</h6>
+                                <div>
+                                    <span class="price-old">$100.00</span>
+                                    <span class="price-new">$70.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-4 product-item" data-category="men" data-price="150" data-discount="70">
+                        <div class="product-card">
+                            <div class="img-wrapper">
+                                <span class="discount-tag">-70%</span>
+                                <img src="images/adebisi_poundo_yam_flour_1.jpg" alt="Flour">
+                                <div class="quick-add" onclick="showQV('Poundo Yam 1kg', '$150.00', 'adebisi_poundo_yam_flour_1', '$500.00')">Grab Deal</div>
+                            </div>
+                            <div class="mt-3 text-center">
+                                <h6 class="mb-1 fw-bold">Poundo Yam 1kg</h6>
+                                <div>
+                                    <span class="price-old">$500.00</span>
+                                    <span class="price-new">$150.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="text-white fw-bold mb-4">ADEBISI<span class="text-success">FOODS</span></h5>
+                    <p class="small pe-lg-5">Bringing Nigeria's Finest Staples to Every Table.</p>
+                    <div class="d-flex gap-3 fs-5 mt-3">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6>Shop</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="flour.html">Flour</a></li>
+                        <li><a href="oil.html">Oil</a></li>
+                        <li><a href="garri.html">Garri</a></li>
+                        <li><a href="sale.html">Clearance Sale</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6>Support</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="shipping.html">Shipping Info</a></li>
+                        <li><a href="returns.html">Returns & Exchanges</a></li>
+                        <li><a href="faq.html">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6>Visit Us</h6>
+                    <p class="small mb-1"><i class="bi bi-geo-alt me-2"></i> Oko-filling B/Stop, Maya-Adamo Road, Ikorodu, Lagos State, Nigeria</p>
+                    <p class="small mb-1"><i class="bi bi-envelope me-2"></i> adebisifoods@hotmail.com</p>
+                    <p class="small"><i class="bi bi-telephone me-2"></i> +234 807 4212 770</p>
+                </div>
+            </div>
+            <hr class="mt-5 border-secondary opacity-25">
+            <div class="row small py-3">
+                <div class="col-md-6">© 2026 ADEBISI FOODS. All rights reserved.</div>
+                <div class="col-md-6 text-md-end">
+                    <a href="privacy_policy.html" class="me-3">Privacy Policy</a>
+                    <a href="terms_of_service.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="qvModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content rounded-0 border-0 shadow-lg">
+                <div class="modal-body p-0">
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 z-3" data-bs-dismiss="modal"></button>
+                    <div class="row g-0">
+                        <div class="col-md-6">
+                            <img src="" id="modalImg" class="w-100 h-100" style="object-fit: cover; min-height: 450px;">
+                        </div>
+                        <div class="col-md-6 p-5 d-flex flex-column justify-content-center">
+                            <h2 class="fw-bold mb-3" id="modalTitle">Product Title</h2>
+                            <div class="h4 mb-4">
+                                <span class="text-muted text-decoration-line-through me-2 h5" id="modalOldPrice"></span>
+                                <span class="text-danger fw-bold" id="modalPrice"></span>
+                            </div>
+                            <p class="text-muted small mb-4">Final Clearance: This item is priced to clear. Secure yours while stocks last.</p>
+                            <button class="btn btn-danger btn-lg rounded-0 w-100 py-3 fw-bold">GRAB THE DEAL</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const myModal = new bootstrap.Modal(document.getElementById('qvModal'));
+        const productGrid = document.getElementById('product-grid');
+        const products = Array.from(document.querySelectorAll('.product-item'));
+        const discountFilters = document.querySelectorAll('.discount-filter');
+        const categoryTriggers = document.querySelectorAll('.category-trigger');
+        const sortSelect = document.getElementById('sortSelect');
+        const productCountText = document.getElementById('product-count');
+
+        let currentCategory = 'all';
+
+        function showQV(title, price, imgId, oldPrice) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalPrice').innerText = price;
+            document.getElementById('modalOldPrice').innerText = oldPrice;
+            // Using placeholder logic per Dev Mode rules, but keeping your original path logic
+            document.getElementById('modalImg').src = `https://picsum.photos/600/800?random=${Math.random()}`;
+            myModal.show();
+        }
+
+        function updateDisplay() {
+            const activeDiscounts = Array.from(discountFilters)
+                .filter(cb => cb.checked)
+                .map(cb => parseInt(cb.value));
+
+            let visibleCount = 0;
+
+            products.forEach(product => {
+                const category = product.dataset.category;
+                const discount = parseInt(product.dataset.discount);
+                const matchesCategory = (currentCategory === 'all' || category === currentCategory);
+                let matchesDiscount = activeDiscounts.length === 0;
+                activeDiscounts.forEach(minDisc => {
+                    if (discount >= minDisc) matchesDiscount = true;
+                });
+
+                if (matchesCategory && matchesDiscount) {
+                    product.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+
+            productCountText.innerText = `Showing ${visibleCount} Products`;
+        }
+
+        sortSelect.addEventListener('change', () => {
+            const mode = sortSelect.value;
+            const sorted = [...products].sort((a, b) => {
+                const priceA = parseFloat(a.dataset.price);
+                const priceB = parseFloat(b.dataset.price);
+                if (mode === 'low') return priceA - priceB;
+                if (mode === 'high') return priceB - priceA;
+                return 0;
+            });
+            sorted.forEach(el => productGrid.appendChild(el));
+        });
+
+        discountFilters.forEach(cb => cb.addEventListener('change', updateDisplay));
+        categoryTriggers.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                categoryTriggers.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                currentCategory = link.dataset.category;
+                updateDisplay();
+            });
+        });
+    </script>
+</body>
+</html>

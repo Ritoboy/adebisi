@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers | ADEBISI FOODS Admin</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --sidebar-width: 250px;
+            --primary-color: #1f8c2a;
+        }
+        .sidebar {
+            width: var(--sidebar-width);
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            padding-top: 56px;
+            background-color: #343a40;
+        }
+        .content {
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            padding-top: 76px;
+        }
+        .sidebar .nav-link {
+            color: #adb5bd;
+            padding: 1rem 1.5rem;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            color: #ffffff;
+            background-color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand text-white fw-bold navbar-brand-admin ms-3" href="admin_dashboard.html">ADEBISI<span class="text-success">FOODS</span> Admin
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNavAdmin">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-bell"></i>
+                            <span class="badge bg-danger rounded-pill">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle"></i> Admin User
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="admin_profile.html">Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="../home.html" target="_blank">View Store</a></li>
+                            <li><a class="dropdown-item" href="admin_login.html">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar d-none d-md-block">
+        <div class="nav flex-column">
+            <a class="nav-link" href="admin_dashboard.html"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+            <a class="nav-link" href="products.html"><i class="bi bi-box-seam me-2"></i> Products</a>
+            <a class="nav-link" href="orders.html"><i class="bi bi-truck me-2"></i> Orders <span class="badge bg-danger ms-2">12</span></a>
+            <a class="nav-link active" href="customers.html"><i class="bi bi-people me-2"></i> Customers</a>
+            <a class="nav-link" href="reports.html"><i class="bi bi-bar-chart-line me-2"></i> Reports</a>
+            <a class="nav-link" href="settings.html"><i class="bi bi-gear me-2"></i> Settings</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="mb-0">Customer Accounts (480 Total)</h1>
+            <button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#customerModal" data-action="add">
+                <i class="bi bi-person-plus-fill me-2"></i> Add New Customer
+            </button>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-md-5">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Search by name, email, or phone..." id="customerSearch">
+                    <button class="btn btn-outline-secondary" type="button"><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="segmentFilter">
+                    <option value="all" selected>All Segments</option>
+                    <option value="high-value">High Value ($500+)</option>
+                    <option value="new">New (Last 30 Days)</option>
+                    <option value="low-value">Low Value</option> 
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="statusFilter">
+                    <option value="all" selected>All Statuses</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                    <option value="banned">Banned</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0" id="customers-table">
+                        <thead class="bg-light">
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Total Orders</th>
+                                <th scope="col">Total Spent</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-segment="high-value" data-status="active">
+                                <td class="text-primary">C001</td>
+                                <td class="fw-bold">Eleanor Vance</td>
+                                <td>eleanor.v@example.com</td>
+                                <td>15</td>
+                                <td class="fw-bold text-success">$1,250.00</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary me-1 action-view" title="View Profile" data-bs-toggle="modal" data-bs-target="#customerModal"><i class="bi bi-person-lines-fill"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger action-delete" title="Delete"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-segment="new" data-status="active">
+                                <td class="text-primary">C045</td>
+                                <td class="fw-bold">Marcus Chen</td>
+                                <td>marcus.c@example.com</td>
+                                <td>1</td>
+                                <td>$45.00</td>
+                                <td><span class="badge bg-success">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary me-1 action-view" title="View Profile" data-bs-toggle="modal" data-bs-target="#customerModal"><i class="bi bi-person-lines-fill"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger action-delete" title="Delete"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-segment="low-value" data-status="inactive">
+                                <td class="text-primary">C112</td>
+                                <td class="fw-bold">Sarah Williams</td>
+                                <td>sarah.w@example.com</td>
+                                <td>3</td>
+                                <td>$120.99</td>
+                                <td><span class="badge bg-warning text-dark">Inactive</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary me-1 action-view" title="View Profile" data-bs-toggle="modal" data-bs-target="#customerModal"><i class="bi bi-person-lines-fill"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger action-delete" title="Delete"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-segment="high-value" data-status="banned">
+                                <td class="text-primary">C088</td>
+                                <td class="fw-bold">Robert Jones</td>
+                                <td>robert.j@example.com</td>
+                                <td>8</td>
+                                <td>$650.00</td>
+                                <td><span class="badge bg-danger">Banned</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary me-1 action-view" title="View Profile" data-bs-toggle="modal" data-bs-target="#customerModal"><i class="bi bi-person-lines-fill"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger action-delete" title="Delete"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <nav aria-label="Customer page navigation">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">Next</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="modal fade" id="customerModal" tabindex="-1" aria-labelledby="customerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="customerModalLabel">Customer Details: Eleanor Vance</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="customerForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="customerName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="customerName" value="Eleanor Vance" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="customerEmail" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="customerEmail" value="eleanor.v@example.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="customerPhone" class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="customerPhone" value="(555) 123-4567">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="customerStatus" class="form-label">Status</label>
+                                    <select class="form-select" id="customerStatusSelect">
+                                        <option value="active" selected>Active</option>
+                                        <option value="inactive">Inactive</option>
+                                        <option value="banned">Banned</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Order History Summary</h6>
+                                <p><strong>Total Orders:</strong> 15</p>
+                                <p><strong>Total Lifetime Spend:</strong> $1,250.00</p>
+                                <p><strong>Last Order Date:</strong> 2025-11-10</p>
+                                <hr>
+                                <h6>Billing Address</h6>
+                                <textarea class="form-control" rows="3">42 Oak Avenue, Apartment 1A, Cityville, NY 10001</textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" form="customerForm" class="btn btn-primary" id="modalSaveButton">Update Customer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const customerModal = document.getElementById('customerModal');
+            const segmentFilter = document.getElementById('segmentFilter');
+            const statusFilter = document.getElementById('statusFilter');
+            const customersTableBody = document.querySelector('#customers-table tbody');
+            const customerRows = customersTableBody.querySelectorAll('tr');
+
+            // --- FILTERING LOGIC ---
+            function applyFilters() {
+                const selectedSegment = segmentFilter.value;
+                const selectedStatus = statusFilter.value;
+
+                customerRows.forEach(row => {
+                    const rowSegment = row.getAttribute('data-segment');
+                    const rowStatus = row.getAttribute('data-status');
+
+                    // Check Segment Match
+                    const segmentMatch = selectedSegment === 'all' || rowSegment === selectedSegment;
+
+                    // Check Status Match
+                    const statusMatch = selectedStatus === 'all' || rowStatus === selectedStatus;
+
+                    // Show or hide the row based on both filters
+                    if (segmentMatch && statusMatch) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            }
+
+            // Attach event listeners to the filter dropdowns
+            segmentFilter.addEventListener('change', applyFilters);
+            statusFilter.addEventListener('change', applyFilters);
+            
+            // Initial call to ensure filters are applied on load
+            applyFilters();
+
+            // --- MODAL SETUP LOGIC ---
+            customerModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const action = button.getAttribute('data-action');
+                const modalTitle = customerModal.querySelector('.modal-title');
+                const saveButton = document.getElementById('modalSaveButton');
+                const form = document.getElementById('customerForm');
+
+                if (action === 'add') {
+                    // Setup for ADD
+                    modalTitle.textContent = 'Add New Customer';
+                    saveButton.textContent = 'Create Customer';
+                    form.reset(); 
+                    // Reset summary titles for a new entry
+                    form.querySelector('h6:nth-of-type(1)').textContent = 'New Account';
+                    form.querySelector('h6:nth-of-type(2)').textContent = 'Address';
+                } else if (button.classList.contains('action-view')) {
+                    // Setup for VIEW/EDIT (simulated data loading)
+                    const row = button.closest('tr');
+                    const customerName = row.querySelector('td:nth-child(2)').textContent;
+
+                    modalTitle.textContent = `Customer Details: ${customerName}`;
+                    saveButton.textContent = 'Update Customer';
+                    
+                    // Restore summary titles
+                    form.querySelector('h6:nth-of-type(1)').textContent = 'Order History Summary';
+                    form.querySelector('h6:nth-of-type(2)').textContent = 'Billing Address';
+                }
+            });
+
+            // --- DELETE LOGIC ---
+            document.getElementById('customers-table').addEventListener('click', function(e) {
+                const deleteButton = e.target.closest('.action-delete');
+                if (!deleteButton) return;
+                
+                const row = deleteButton.closest('tr');
+                const customerName = row.querySelector('td:nth-child(2)').textContent;
+
+                if (confirm(`Are you sure you want to delete the customer account for: "${customerName}"? This action cannot be undone.`)) {
+                    // Simulate deletion
+                    row.remove();
+                    applyFilters(); // Re-apply filter after deletion
+                }
+            });
+        });
+    </script>
+</body>
+</html>

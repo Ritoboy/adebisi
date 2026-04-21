@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADEBISI FOODS | My Wishlist</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --glass-blur: blur(15px);
+            --primary-accent: #1f8c2a;
+            --sidebar-width: 260px;
+            --text-dark: #1a1a1a;
+        }
+
+         body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Utility */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        /* A. Header Styling - UNIFORM */
+        .navbar {
+            background: rgba(255, 255, 255, 0.15) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand { font-weight: 800; letter-spacing: -1px; }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding-top: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-right: 1px solid var(--glass-border);
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+        .sidebar-link {
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            color: #333;
+            text-decoration: none;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover, .sidebar-link.active {
+            background: rgba(255, 255, 255, 0.3);
+            color: #000;
+            border-right: 4px solid #333;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 100px 30px 30px;
+            transition: 0.3s;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .wishlist-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 991px) {
+            .sidebar { left: -100%; }
+            .sidebar.active { left: 0; }
+            .main-content { margin-left: 0; }
+        }
+
+        .search-bar { max-width: 300px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container-fluid px-4">
+            <button class="btn btn-sm d-lg-none me-2" onclick="toggleSidebar()">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+                        <a class="navbar-brand fs-3" href="home.html">ADEBISI<span class="text-success">FOODS</span></a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="me-3 d-none d-sm-inline">Hi, <strong>Jane Doe</strong></span>
+                <a href="login.html" class="btn btn-sm btn-dark rounded-pill px-3">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <aside class="sidebar" id="sidebar">
+        <a href="dashboard.html" class="sidebar-link">Order History</a>
+        <a href="addresses.html" class="sidebar-link">Address Book</a>
+        <a href="payment.html" class="sidebar-link">Payment Methods</a>
+        <a href="account_details.html" class="sidebar-link">Account Details</a>
+        <a href="wishlist.html" class="sidebar-link active">Wishlist</a>
+    </aside>
+
+    <main class="main-content">
+        <div class="container-fluid animate__animated animate__fadeIn">
+            <div class="d-md-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold">My Wishlist</h2>
+                
+                <div class="d-flex gap-2 mt-3 mt-md-0">
+                    <input type="text" id="wishSearch" class="form-control form-control-sm rounded-pill px-3 search-bar" placeholder="Search saved items..." onkeyup="filterWishlist()">
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle" id="wishlistTable">
+                        <thead>
+                            <tr class="text-muted small text-uppercase">
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Stock Status</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="wish-item" data-name="Silk Slip Dress">
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=200" class="wishlist-img" alt="Product">
+                                        <div>
+                                            <h6 class="fw-bold mb-0">Silk Slip Dress</h6>
+                                            <span class="text-muted small">Category: Dresses</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$120.00</td>
+                                <td><span class="text-success small fw-bold">In Stock</span></td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-dark rounded-pill px-3 me-2" data-bs-toggle="modal" data-bs-target="#cartModal" onclick="setCartItem('Silk Slip Dress')">Add to Cart</button>
+                                    <button class="btn btn-sm btn-outline-danger border-0" onclick="removeItem(this)">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                                            <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="wish-item" data-name="Golden Hoop Earrings">
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="https://images.unsplash.com/photo-1535633302703-b07034633e80?w=200" class="wishlist-img" alt="Product">
+                                        <div>
+                                            <h6 class="fw-bold mb-0">Golden Hoop Earrings</h6>
+                                            <span class="text-muted small">Category: Accessories</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>$45.00</td>
+                                <td><span class="text-danger small fw-bold">Out of Stock</span></td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-dark rounded-pill px-3 me-2 disabled">Notify Me</button>
+                                    <button class="btn btn-sm btn-outline-danger border-0" onclick="removeItem(this)">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                                            <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content glass-card p-0 border-0">
+                <div class="modal-body text-center p-4">
+                    <div class="mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#2ed573" class="bi bi-bag-plus-fill" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M10.5 3.5a2.5 2.5 0 0 0-5 0V4h5v-.5zm1 0V4H15v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4h3.5v-.5a3.5 3.5 0 1 1 7 0zM8.5 8a.5.5 0 0 0-1 0v1.5H6a.5.5 0 0 0 0 1h1.5V12a.5.5 0 0 0 1 0v-1.5H10a.5.5 0 0 0 0-1H8.5V8z"/>
+                        </svg>
+                    </div>
+                    <h5 class="fw-bold mb-2">Added to Bag!</h5>
+                    <p class="small text-muted mb-0"><span id="cartItemName"></span> has been added to your shopping cart.</p>
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="cart.html" class="btn btn-dark rounded-pill">View Bag</a>
+                        <button type="button" class="btn btn-glass rounded-pill" data-bs-dismiss="modal">Continue Shopping</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sidebar Toggle
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        // 3. Search Logic
+        function filterWishlist() {
+            const query = document.getElementById('wishSearch').value.toLowerCase();
+            const items = document.querySelectorAll('.wish-item');
+
+            items.forEach(item => {
+                const name = item.getAttribute('data-name').toLowerCase();
+                item.style.display = name.includes(query) ? "" : "none";
+            });
+        }
+
+        function setCartItem(name) {
+            document.getElementById('cartItemName').innerText = name;
+        }
+
+        function removeItem(btn) {
+            if(confirm("Remove this item from your wishlist?")) {
+                btn.closest('tr').remove();
+            }
+        }
+    </script>
+</body>
+</html>

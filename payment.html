@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADEBISI FOODS | Payment Methods</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --glass-blur: blur(15px);
+            --primary-accent: #1f8c2a;
+            --sidebar-width: 260px;
+            --text-dark: #1a1a1a;
+        }
+
+         body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Utility */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        /* A. Header Styling - UNIFORM */
+        .navbar {
+            background: rgba(255, 255, 255, 0.15) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand { font-weight: 800; letter-spacing: -1px; }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding-top: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-right: 1px solid var(--glass-border);
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+        .sidebar-link {
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            color: #333;
+            text-decoration: none;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover, .sidebar-link.active {
+            background: rgba(255, 255, 255, 0.3);
+            color: #000;
+            border-right: 4px solid #333;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 100px 30px 30px;
+            transition: 0.3s;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .payment-method-card {
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .payment-method-card:hover {
+            background: rgba(255,255,255,0.4);
+            transform: translateY(-3px);
+        }
+
+        .gateway-badge {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 991px) {
+            .sidebar { left: -100%; }
+            .sidebar.active { left: 0; }
+            .main-content { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container-fluid px-4">
+            <button class="btn btn-sm d-lg-none me-2" onclick="toggleSidebar()">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+                        <a class="navbar-brand fs-3" href="home.html">ADEBISI<span class="text-success">FOODS</span></a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="me-3 d-none d-sm-inline">Hi, <strong>Jane Doe</strong></span>
+                <a href="login.html" class="btn btn-sm btn-dark rounded-pill px-3">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <aside class="sidebar" id="sidebar">
+        <a href="dashboard.html" class="sidebar-link">Order History</a>
+        <a href="addresses.html" class="sidebar-link">Address Book</a>
+        <a href="payment.html" class="sidebar-link active">Payment Methods</a>
+        <a href="account_details.html" class="sidebar-link">Account Details</a>
+        <a href="wishlist.html" class="sidebar-link">Wishlist</a>
+    </aside>
+
+    <main class="main-content">
+        <div class="container-fluid animate__animated animate__fadeIn">
+            <div class="mb-4">
+                <h2 class="fw-bold">Payment Methods</h2>
+                <p class="text-muted small">Manage how you pay for your Boutique orders.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="glass-card mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold mb-0">Saved Cards</h5>
+                            <span class="badge bg-primary gateway-badge">Zeetenpay Secured</span>
+                        </div>
+                        
+                        <div class="payment-method-card glass-card p-3 mb-3 d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-dark text-white p-2 rounded-3 px-3">VISA</div>
+                                <div>
+                                    <p class="mb-0 fw-bold">•••• •••• •••• 4242</p>
+                                    <p class="small text-muted mb-0">Expires 12/28</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-outline-danger border-0" onclick="confirmDelete('Visa 4242')">Remove</button>
+                        </div>
+
+                        <button class="btn btn-dark rounded-pill w-100 py-2 mt-2" data-bs-toggle="modal" data-bs-target="#zeetenpayModal">
+                            + Add New Card via Zeetenpay
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="glass-card bg-white bg-opacity-25">
+                        <h5 class="fw-bold mb-4">Direct Bank Transfer</h5>
+                        <p class="small text-muted mb-4">Transfer directly to our corporate account for manual order confirmation.</p>
+                        
+                        <div class="p-3 border rounded-4 bg-white bg-opacity-50 mb-3">
+                            <label class="x-small text-muted d-block text-uppercase fw-bold" style="font-size: 0.65rem;">Bank Name</label>
+                            <p class="fw-bold mb-2">Boutique Global Bank</p>
+                            
+                            <label class="x-small text-muted d-block text-uppercase fw-bold" style="font-size: 0.65rem;">Account Number</label>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="fw-bold mb-2 fs-5">0123456789</p>
+                                <button class="btn btn-sm btn-glass rounded-pill" onclick="copyToClipboard('0123456789')">Copy</button>
+                            </div>
+
+                            <label class="x-small text-muted d-block text-uppercase fw-bold" style="font-size: 0.65rem;">Account Name</label>
+                            <p class="fw-bold mb-0">Boutique Fashion Limited</p>
+                        </div>
+                        <div class="alert alert-info border-0 rounded-4 small py-2">
+                            <strong>Note:</strong> Send proof of payment to payments@boutique.com
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="zeetenpayModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card p-0 border-0">
+                <div class="modal-header border-0 px-4 pt-4">
+                    <h5 class="modal-title fw-bold">Zeetenpay Secure Vault</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 pt-0 text-center">
+                    <img src="https://www.svgrepo.com/show/333552/lock.svg" width="40" class="mb-3 opacity-50" alt="Secure">
+                    <p class="small text-muted mb-4">Your card details are encrypted and stored securely by Zeetenpay.</p>
+                    <form onsubmit="handlePaymentSubmit(event)">
+                        <div class="mb-3">
+                            <input type="text" class="form-control rounded-pill bg-white bg-opacity-50" placeholder="Card Number" required>
+                        </div>
+                        <div class="row g-2 mb-4">
+                            <div class="col-6"><input type="text" class="form-control rounded-pill bg-white bg-opacity-50" placeholder="MM/YY" required></div>
+                            <div class="col-6"><input type="password" class="form-control rounded-pill bg-white bg-opacity-50" placeholder="CVV" required></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill py-2">Securely Save Card</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sidebar Toggle for Mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        // Copy Bank Details
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            alert("Account number copied to clipboard!");
+        }
+
+        // Payment Form Handler
+        function handlePaymentSubmit(event) {
+            event.preventDefault();
+            alert("Zeetenpay: Card successfully vaulted for future purchases.");
+            bootstrap.Modal.getInstance(document.getElementById('zeetenpayModal')).hide();
+        }
+
+        function confirmDelete(card) {
+            if(confirm("Are you sure you want to remove " + card + "?")) {
+                alert("Payment method removed.");
+            }
+        }
+    </script>
+</body>
+</html>

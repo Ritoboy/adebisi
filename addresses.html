@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADEBISI FOODS | Address Book</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --glass-blur: blur(15px);
+            --primary-accent: #1f8c2a;
+            --sidebar-width: 260px;
+            --text-dark: #1a1a1a;
+        }
+
+         body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Utility */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        /* A. Header Styling - UNIFORM */
+        .navbar {
+            background: rgba(255, 255, 255, 0.15) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand { font-weight: 800; letter-spacing: -1px; }
+        /* Sidebar Styling */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding-top: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-right: 1px solid var(--glass-border);
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+        .sidebar-link {
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            color: #333;
+            text-decoration: none;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover, .sidebar-link.active {
+            background: rgba(255, 255, 255, 0.3);
+            color: #000;
+            border-right: 4px solid #333;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 100px 30px 30px;
+            transition: 0.3s;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .address-card {
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .address-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 991px) {
+            .sidebar { left: -100%; }
+            .sidebar.active { left: 0; }
+            .main-content { margin-left: 0; }
+        }
+
+        .search-bar { max-width: 300px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container-fluid px-4">
+            <button class="btn btn-sm d-lg-none me-2" onclick="toggleSidebar()">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+                        <a class="navbar-brand fs-3" href="home.html">ADEBISI<span class="text-success">FOODS</span></a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="me-3 d-none d-sm-inline">Hi, <strong>Jane Doe</strong></span>
+                <a href="login.html" class="btn btn-sm btn-dark rounded-pill px-3">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <aside class="sidebar" id="sidebar">
+        <a href="dashboard.html" class="sidebar-link">Order History</a>
+        <a href="addresses.html" class="sidebar-link active">Address Book</a>
+        <a href="payment.html" class="sidebar-link">Payment Methods</a>
+        <a href="account_details.html" class="sidebar-link">Account Details</a>
+        <a href="wishlist.html" class="sidebar-link">Wishlist</a>
+    </aside>
+
+    <main class="main-content">
+        <div class="container-fluid animate__animated animate__fadeIn">
+            <div class="d-md-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold">Address Book</h2>
+                
+                <div class="d-flex gap-2 mt-3 mt-md-0">
+                    <input type="text" id="addressSearch" class="form-control form-control-sm rounded-pill px-3 search-bar" placeholder="Search saved names..." onkeyup="filterAddresses()">
+                    <button class="btn btn-dark btn-sm rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#addressModal">+ Add New</button>
+                </div>
+            </div>
+
+            <div class="row g-4" id="addressContainer">
+                <div class="col-md-6 col-lg-4 address-item" data-name="Home">
+                    <div class="glass-card address-card p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="fw-bold mb-0">Home</h5>
+                            <span class="badge bg-dark rounded-pill">Default</span>
+                        </div>
+                        <p class="text-muted small mb-1">Jane Doe</p>
+                        <p class="text-muted small mb-3">123 Fashion Avenue, Victoria Island,<br>Lagos, Nigeria</p>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-glass flex-grow-1 rounded-pill" data-bs-toggle="modal" data-bs-target="#addressModal">Edit</button>
+                            <button class="btn btn-sm btn-outline-danger flex-grow-1 rounded-pill" onclick="confirmDelete('Home')">Delete</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 address-item" data-name="Office">
+                    <div class="glass-card address-card p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="fw-bold mb-0">Office</h5>
+                        </div>
+                        <p class="text-muted small mb-1">Jane Doe - Boutique HQ</p>
+                        <p class="text-muted small mb-3">45 Corporate Road, Ikoyi,<br>Lagos, Nigeria</p>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-glass flex-grow-1 rounded-pill" data-bs-toggle="modal" data-bs-target="#addressModal">Edit</button>
+                            <button class="btn btn-sm btn-outline-danger flex-grow-1 rounded-pill" onclick="confirmDelete('Office')">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="addressModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card p-0 border-0 overflow-hidden">
+                <div class="modal-header border-0 px-4 pt-4">
+                    <h5 class="modal-title fw-bold">Address Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="addressForm" onsubmit="handleAddressSubmit(event)">
+                        <div class="mb-3">
+                            <label class="small fw-bold">Address Label (e.g. Home, Work)</label>
+                            <input type="text" class="form-control rounded-pill bg-white bg-opacity-50" placeholder="Home" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="small fw-bold">Full Name</label>
+                            <input type="text" class="form-control rounded-pill bg-white bg-opacity-50" placeholder="Jane Doe" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="small fw-bold">Street Address</label>
+                            <textarea class="form-control rounded-4 bg-white bg-opacity-50" rows="2" placeholder="Street name and House number" required></textarea>
+                        </div>
+                        <div class="row g-2 mb-4">
+                            <div class="col-6">
+                                <label class="small fw-bold">City</label>
+                                <input type="text" class="form-control rounded-pill bg-white bg-opacity-50" placeholder="Lagos" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="small fw-bold">Postal Code</label>
+                                <input type="text" class="form-control rounded-pill bg-white bg-opacity-50" placeholder="100001">
+                            </div>
+                        </div>
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="defaultAddr">
+                            <label class="form-check-label small" for="defaultAddr">Set as default shipping address</label>
+                        </div>
+                        <button type="submit" class="btn btn-dark w-100 rounded-pill py-2">Save Address</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sidebar Toggle for Mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        // 3. Working Filter Logic
+        function filterAddresses() {
+            const query = document.getElementById('addressSearch').value.toLowerCase();
+            const items = document.querySelectorAll('.address-item');
+
+            items.forEach(item => {
+                const name = item.getAttribute('data-name').toLowerCase();
+                if (name.includes(query)) {
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+
+        // Address Handlers
+        function handleAddressSubmit(event) {
+            event.preventDefault();
+            alert("Address saved successfully!");
+            bootstrap.Modal.getInstance(document.getElementById('addressModal')).hide();
+        }
+
+        function confirmDelete(label) {
+            if(confirm("Are you sure you want to delete the '" + label + "' address?")) {
+                alert(label + " address removed.");
+            }
+        }
+    </script>
+</body>
+</html>

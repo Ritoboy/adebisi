@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADEBISI FOODS | Your Premium Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --glass-blur: blur(15px);
+            --primary-accent: #1f8c2a;
+            --text-dark: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Logo Styling */
+        .brand-logo {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Glassmorphism Utility */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        /* A. Header Styling */
+        .navbar {
+            background: rgba(255, 255, 255, 0.15) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand { font-weight: 800; letter-spacing: -1px; }
+        
+        .search-container {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .cart-badge {
+            font-size: 0.65rem;
+            top: -5px !important;
+            right: -10px !important;
+        }
+
+        /* B. Hero Section */
+        .hero-carousel .carousel-item {
+            height: 80vh;
+            min-height: 500px;
+            background-position: center;
+            background-size: cover;
+            border-radius: 0 0 40px 40px;
+            position: relative;
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            border-radius: 0 0 40px 40px;
+        }
+
+        /* C. Core Content Styling */
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            height: 300px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .category-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
+        .category-card:hover img { transform: scale(1.1); }
+        
+        .category-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 25px; color: white;
+        }
+
+        .product-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 12px;
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .product-img {
+            border-radius: 14px;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .preview-btn-overlay {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: 0.3s;
+            z-index: 5;
+        }
+
+        .product-card:hover .preview-btn-overlay {
+            opacity: 1;
+        }
+
+        .btn-preview {
+            background: rgba(255, 255, 255, 0.9);
+            color: black;
+            border: none;
+            border-radius: 50px;
+            padding: 8px 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            white-space: nowrap;
+        }
+
+        .btn-buy {
+            background: var(--primary-accent);
+            color: white;
+            border-radius: 50px;
+            border: none;
+            padding: 8px 20px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-buy:hover {
+            background: #000;
+            transform: scale(1.05);
+        }
+
+        .glass-modal {
+            background: rgba(255, 255, 255, 0.4) !important;
+            backdrop-filter: blur(25px) saturate(180%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+            border-radius: 32px !important;
+        }
+
+        /* Footer Section - UNIFORM */
+        footer {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            color: #adb5bd;
+            padding: 80px 0 30px;
+            margin-top: 5rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        footer h6 { color: white; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        footer a { color: #adb5bd; text-decoration: none; transition: 0.3s; }
+        footer a:hover { color: white; padding-left: 5px; }
+
+        /* MOBILE OPTIMIZATIONS */
+        @media (max-width: 768px) {
+            .hero-carousel .carousel-item { 
+                height: 45vh; /* Reduced Hero Height */
+                min-height: 350px;
+                border-radius: 0 0 25px 25px;
+            }
+            .carousel-overlay { border-radius: 0 0 25px 25px; }
+            .display-1 { font-size: 2.2rem; }
+            .lead { font-size: 0.9rem; }
+
+            .category-card { height: 200px; }
+
+            .product-card {
+                padding: 8px;
+                border-radius: 12px;
+            }
+            .product-img {
+                height: 160px; /* Smaller images for mobile cards */
+                border-radius: 10px;
+            }
+            .product-card h6 {
+                font-size: 0.85rem;
+                margin-bottom: 2px !important;
+            }
+            .product-card .text-muted.small {
+                font-size: 0.7rem !important;
+            }
+            .product-card span.fw-bold {
+                font-size: 0.9rem;
+            }
+            .btn-buy {
+                padding: 5px 12px;
+                font-size: 0.8rem;
+            }
+            .preview-btn-overlay { 
+                opacity: 1; 
+                top: 30%; 
+            }
+            .btn-preview {
+                padding: 5px 10px;
+                font-size: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fs-3" href="home.html">
+                <img src="images/logo.png" alt="Logo" class="brand-logo">
+                ADEBISI<span class="text-success">FOODS</span></a>
+            
+            <div class="d-flex align-items-center gap-3 d-lg-none">
+                <a href="cart.html" class="text-dark position-relative">
+                    <i class="bi bi-bag fs-4"></i>
+                    <span class="badge rounded-pill bg-danger cart-badge position-absolute">2</span>
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-semibold text-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="products.html">All Product</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="flour.html">Flour</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="oil.html">Oil</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="garri.html">Garri</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-danger" href="sale.html">Sale</a></li>
+                </ul>
+                
+                <form class="d-flex me-lg-4 search-container" onsubmit="handleGlobalSearch(event)">
+                    <input id="globalSearch" class="form-control rounded-pill bg-light border-0 px-4" type="search" placeholder="Search products..." aria-label="Search">
+                    <button class="btn position-absolute end-0 top-0 border-0" type="submit"><i class="bi bi-search"></i></button>
+                </form>
+
+                <div class="d-none d-lg-flex align-items-center gap-4">
+                    <a href="login.html" class="text-dark fs-5"><i class="bi bi-person"></i></a>
+                    <a href="cart.html" class="text-dark fs-5 position-relative">
+                        <i class="bi bi-bag"></i>
+                        <span class="badge rounded-pill bg-danger cart-badge position-absolute">2</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active" style="background-image: url('images/adebisi_showroom.jpg');">
+                <div class="carousel-overlay">
+                    <div class="container text-center">
+                        <h1 class="display-1 fw-bold mb-3 animate__animated animate__fadeInDown">Elevate Your Taste</h1>
+                        <p class="lead mb-4 opacity-75 animate__animated animate__fadeInUp">Premium Nigerian staples delivered with quality and care.</p>
+                        <div class="animate__animated animate__zoomIn">
+                            <a href="products.html" class="btn btn-success btn-lg px-4 py-2 px-md-5 py-md-3 rounded-pill shadow-lg fw-bold">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item" style="background-image: url('images/adebisi_ijebu_garri_pack.jpg');">
+                <div class="carousel-overlay">
+                    <div class="container text-center">
+                        <h1 class="display-1 fw-bold mb-3">Authentic Flavors</h1>
+                        <p class="lead mb-4 opacity-75">From our farm to your home, 100% natural and organic.</p>
+                        <a href="products.html" class="btn btn-success btn-lg px-4 py-2 px-md-5 py-md-3 rounded-pill shadow-lg fw-bold">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item" style="background-image: url('images/adebisi_vegetable_oil_pack_1.jpg');">
+                <div class="carousel-overlay">
+                    <div class="container text-center">
+                        <h1 class="display-1 fw-bold mb-3">Healthy Living</h1>
+                        <p class="lead mb-4 opacity-75">Discover our premium range of oils and healthy essentials.</p>
+                        <a href="products.html" class="btn btn-success btn-lg px-4 py-2 px-md-5 py-md-3 rounded-pill shadow-lg fw-bold">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <main class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold mb-0">Shop by Category</h3>
+        </div>
+        
+        <div class="row g-3 g-md-4 mb-5">
+            <div class="col-6 col-md-4">
+                <a href="flour.html" class="category-card d-block">
+                    <img src="images/adebisi_poundo_yam_combo_2.jpg" alt="Flour">
+                    <div class="category-overlay p-3 p-md-4">
+                        <h5 class="fw-bold mb-0">Flour</h5>
+                        <p class="small mb-0 d-none d-md-block">Premium Grade</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4">
+                <a href="oil.html" class="category-card d-block">
+                    <img src="images/adebisi_soya_oil_pack.jpg" alt="Oil">
+                    <div class="category-overlay p-3 p-md-4">
+                        <h5 class="fw-bold mb-0">Oil</h5>
+                        <p class="small mb-0 d-none d-md-block">Pure & Organic</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-12 col-md-4 mt-3 mt-md-0">
+                <a href="garri.html" class="category-card d-block">
+                    <img src="images/adebisi_ijebu_garri_pack.jpg" alt="Garri">
+                    <div class="category-overlay p-3 p-md-4">
+                        <h5 class="fw-bold mb-0">Garri</h5>
+                        <p class="small mb-0 d-none d-md-block">Authentic Taste</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h3 class="fw-bold mb-0">Best Sellers</h3>
+                <p class="text-muted small">Our community's favorite picks</p>
+            </div>
+            <a href="products.html" class="text-success text-decoration-none fw-bold">View All <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="row g-2 g-md-4 mb-5" id="bestSellersGrid">
+            <div class="col-6 col-md-3">
+                <div class="product-card h-100">
+                    <img src="images/adebisi_poundo_yam_flour_1.jpg" class="product-img w-100 mb-2 mb-md-3" alt="Product">
+                    <div class="preview-btn-overlay">
+                        <button class="btn-preview" onclick="openPreview('Poundo Yam Flour', '#120.00', 'Flour', 'images/adebisi_poundo_yam_flour_1.jpg')">Quick View</button>
+                    </div>
+                    <h6 class="fw-bold mb-1">Poundo Yam Flour 900g</h6>
+                    <p class="text-muted small mb-2">Flours</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">#120.00</span>
+                        <button class="btn-buy" onclick="addToCart('Poundo Yam Flour 900g')"><i class="bi bi-plus-lg"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="product-card h-100">
+                    <img src="images/adebisi_potato_poundo.jpg" class="product-img w-100 mb-2 mb-md-3" alt="Product">
+                    <div class="preview-btn-overlay">
+                        <button class="btn-preview" onclick="openPreview('Potato Poundo Flakes', '#245.00', 'Flour', 'images/adebisi_potato_poundo.jpg')">Quick View</button>
+                    </div>
+                    <h6 class="fw-bold mb-1">Potato Poundo Flakes 1kg</h6>
+                    <p class="text-muted small mb-2">Flour</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">#245.00</span>
+                        <button class="btn-buy" onclick="addToCart('Potato Poundo Flakes 1kg')"><i class="bi bi-plus-lg"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="product-card h-100">
+                    <img src="images/adebisi_palm_oil_2.jpg" class="product-img w-100 mb-2 mb-md-3" alt="Product">
+                    <div class="preview-btn-overlay">
+                        <button class="btn-preview" onclick="openPreview('Palm Oil', '#299.00', 'Oil', 'images/adebisi_palm_oil_2.jpg')">Quick View</button>
+                    </div>
+                    <h6 class="fw-bold mb-1">Palm Oil 2L</h6>
+                    <p class="text-muted small mb-2">Oil</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">#299.00</span>
+                        <button class="btn-buy" onclick="addToCart('Palm Oil 2L')"><i class="bi bi-plus-lg"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="product-card h-100">
+                    <img src="images/adebisi_vegetable_oil_1.jpg" class="product-img w-100 mb-2 mb-md-3" alt="Product">
+                    <div class="preview-btn-overlay">
+                        <button class="btn-preview" onclick="openPreview('Vegetable Oil', '#85.00', 'Oil', 'images/adebisi_vegetable_oil_1.jpg')">Quick View</button>
+                    </div>
+                    <h6 class="fw-bold mb-1">Vegetable Oil 1L</h6>
+                    <p class="text-muted small mb-2">Oil</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">#85.00</span>
+                        <button class="btn-buy" onclick="addToCart('Vegetable Oil 1L')"><i class="bi bi-plus-lg"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row align-items-center mb-5 g-4 g-md-5 py-5">
+            <div class="col-md-6">
+                <img src="images/logo.png" class="img-fluid rounded-4 shadow-lg" alt="Brand Story">
+            </div>
+            <div class="col-md-6">
+                <h6 class="text-success fw-bold text-uppercase">Our Story</h6>
+                <h2 class="display-5 fw-bold mb-4">Bringing Nigeria's Finest Staples to Every Table</h2>
+                <p class="text-muted mb-4">ADEBISI FOODS is dedicated to bringing high-quality, locally sourced staple foods to homes across the country.</p>
+                <div class="d-flex gap-4">
+                    <div><h4 class="fw-bold mb-0">10k+</h4><small>Customers</small></div>
+                    <div><h4 class="fw-bold mb-0">50+</h4><small>Premium Brands</small></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 glass-card p-4 p-md-5">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="fw-bold mb-2">Join the Community</h2>
+                    <p class="text-muted mb-0">Subscribe for exclusive offers and get 10% off.</p>
+                </div>
+                <div class="col-md-6 mt-4 mt-md-0">
+                    <form class="d-flex gap-2" onsubmit="handleNewsletter(event)">
+                        <input type="email" class="form-control rounded-pill border-0 px-4 py-3 bg-white" placeholder="Email address" required>
+                        <button class="btn btn-dark rounded-pill px-4 fw-bold">Join</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="previewModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content glass-modal">
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <img id="modalImg" src="" class="img-fluid rounded-4 shadow-sm" alt="Preview">
+                        </div>
+                        <div class="col-md-6">
+                            <h2 id="modalTitle" class="fw-bold mb-1"></h2>
+                            <p id="modalCat" class="text-success fw-semibold mb-3"></p>
+                            <h3 id="modalPrice" class="fw-bold mb-4"></h3>
+                            <div class="mb-4">
+                                <label class="small fw-bold mb-3 d-block text-uppercase">Select Size</label>
+                                <div class="btn-group w-100">
+                                    <input type="radio" class="btn-check" name="size" id="z1" checked><label class="btn btn-outline-dark" for="z1">1kg/1L</label>
+                                    <input type="radio" class="btn-check" name="size" id="z2"><label class="btn btn-outline-dark" for="z2">2kg/2L</label>
+                                    <input type="radio" class="btn-check" name="size" id="z3"><label class="btn btn-outline-dark" for="z3">5kg/5L</label>
+                                </div>
+                            </div>
+                            <button class="btn btn-success btn-lg rounded-pill w-100 py-3 fw-bold shadow-lg" onclick="modalAdd()">ADD TO CART</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="text-white fw-bold mb-4">ADEBISI<span class="text-success">FOODS</span></h5>
+                    <p class="small pe-lg-5">Bringing Nigeria's Finest Staples to Every Table.</p>
+                    <div class="d-flex gap-3 fs-5 mt-3">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6>Shop</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="flour.html">Flour</a></li>
+                        <li><a href="oil.html">Oil</a></li>
+                        <li><a href="garri.html">Garri</a></li>
+                        <li><a href="sale.html">Clearance Sale</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6>Support</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="shipping.html">Shipping Info</a></li>
+                        <li><a href="returns.html">Returns & Exchanges</a></li>
+                        <li><a href="faq.html">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6>Visit Us</h6>
+                    <p class="small mb-1"><i class="bi bi-geo-alt me-2"></i> Oko-filling B/Stop, Maya-Adamo Road, Ikorodu, Lagos State, Nigeria</p>
+                    <p class="small mb-1"><i class="bi bi-envelope me-2"></i> adebisifoods@hotmail.com</p>
+                    <p class="small"><i class="bi bi-telephone me-2"></i> +234 807 4212 770</p>
+                </div>
+            </div>
+            <hr class="mt-5 border-secondary opacity-25">
+            <div class="row small py-3">
+                <div class="col-md-6">© 2026 ADEBISI FOODS. All rights reserved.</div>
+                <div class="col-md-6 text-md-end">
+                    <a href="privacy_policy.html" class="me-3">Privacy Policy</a>
+                    <a href="terms_of_service.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function openPreview(name, price, cat, img) {
+            document.getElementById('modalTitle').innerText = name;
+            document.getElementById('modalPrice').innerText = price;
+            document.getElementById('modalCat').innerText = cat;
+            document.getElementById('modalImg').src = img;
+            new bootstrap.Modal(document.getElementById('previewModal')).show();
+        }
+
+        function modalAdd() {
+            addToCart(document.getElementById('modalTitle').innerText);
+            bootstrap.Modal.getInstance(document.getElementById('previewModal')).hide();
+        }
+
+        function addToCart(productName) {
+            alert(productName + ' added to bag!');
+            const badge = document.querySelector('.cart-badge');
+            badge.innerText = parseInt(badge.innerText) + 1;
+        }
+
+        function handleNewsletter(event) {
+            event.preventDefault();
+            alert('Welcome! check your email.');
+            event.target.reset();
+        }
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            navbar.style.padding = window.scrollY > 50 ? '0.5rem 0' : '1rem 0';
+            navbar.style.background = window.scrollY > 50 ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 255, 255, 0.15)';
+        });
+    </script>
+</body>
+</html>

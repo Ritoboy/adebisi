@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | ADEBISI FOODS Admin</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --sidebar-width: 250px;
+            --primary-color: #1f8c2a;
+        }
+        .sidebar {
+            width: var(--sidebar-width);
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            padding-top: 56px;
+            background-color: #343a40;
+        }
+        .content {
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+            padding-top: 76px;
+        }
+        .sidebar .nav-link {
+            color: #adb5bd;
+            padding: 1rem 1.5rem;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            color: #ffffff;
+            background-color: var(--primary-color);
+        }
+    </style>
+    
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand text-white fw-bold navbar-brand-admin ms-3" href="admin_dashboard.html">ADEBISI<span class="text-success">FOODS</span> Admin
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNavAdmin">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-bell"></i>
+                            <span class="badge bg-danger rounded-pill">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle"></i> Admin User
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="admin_profile.html">Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="../home.html" target="_blank">View Store</a></li>
+                            <li><a class="dropdown-item" href="admin_login.html">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar d-none d-md-block">
+        <div class="nav flex-column">
+            <a class="nav-link" href="admin_dashboard.html"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+            <a class="nav-link" href="products.html"><i class="bi bi-box-seam me-2"></i> Products</a>
+            <a class="nav-link active" href="orders.html"><i class="bi bi-truck me-2"></i> Orders <span class="badge bg-white text-danger ms-2">12</span></a>
+            <a class="nav-link" href="customers.html"><i class="bi bi-people me-2"></i> Customers</a>
+            <a class="nav-link" href="reports.html"><i class="bi bi-bar-chart-line me-2"></i> Reports</a>
+            <a class="nav-link" href="settings.html"><i class="bi bi-gear me-2"></i> Settings</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <h1 class="mb-4">Order Management (12 Pending)</h1>
+        
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Search by Order ID or Customer..." id="orderSearch">
+                    <button class="btn btn-outline-secondary" type="button"><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="statusFilter">
+                    <option value="all" selected>All Statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="dateFilter">
+                    <option value="recent" selected>Most Recent</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="last7">Last 7 Days</option>
+                    <option value="last30">Last 30 Days</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button class="btn btn-outline-success" type="button"><i class="bi bi-download me-2"></i> Export</button>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0" id="orders-table">
+                        <thead class="bg-light">
+                            <tr>
+                                <th scope="col">Order ID</th>
+                                <th scope="col">Customer</th>
+                                <th scope="col">Date</th>
+                                <th scope="col">Amount</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-status="pending" data-customer="sarah-k">
+                                <td class="fw-bold text-primary">#1015</td>
+                                <td>Sarah K.</td>
+                                <td>2025-11-19</td>
+                                <td>$149.99</td>
+                                <td><span class="badge bg-danger">Pending</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary action-view-details" title="View Details" data-bs-toggle="modal" data-bs-target="#orderDetailsModal"><i class="bi bi-eye"></i></button>
+                                    <button class="btn btn-sm btn-success action-process" title="Mark as Processing"><i class="bi bi-play-fill"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-status="processing" data-customer="david-m">
+                                <td class="fw-bold">#1014</td>
+                                <td>David M.</td>
+                                <td>2025-11-18</td>
+                                <td>$235.00</td>
+                                <td><span class="badge bg-warning text-dark">Processing</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary action-view-details" title="View Details" data-bs-toggle="modal" data-bs-target="#orderDetailsModal"><i class="bi bi-eye"></i></button>
+                                    <button class="btn btn-sm btn-info action-ship" title="Mark as Shipped"><i class="bi bi-truck"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-status="shipped" data-customer="lisa-w">
+                                <td class="fw-bold">#1013</td>
+                                <td>Lisa W.</td>
+                                <td>2025-11-17</td>
+                                <td>$75.00</td>
+                                <td><span class="badge bg-info">Shipped</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary action-view-details" title="View Details" data-bs-toggle="modal" data-bs-target="#orderDetailsModal"><i class="bi bi-eye"></i></button>
+                                    <button class="btn btn-sm btn-success action-delivered" title="Mark as Delivered" disabled><i class="bi bi-check-lg"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-status="delivered" data-customer="john-a">
+                                <td class="fw-bold">#1012</td>
+                                <td>John A.</td>
+                                <td>2025-11-15</td>
+                                <td>$49.99</td>
+                                <td><span class="badge bg-success">Delivered</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary action-view-details" title="View Details" data-bs-toggle="modal" data-bs-target="#orderDetailsModal"><i class="bi bi-eye"></i></button>
+                                    <button class="btn btn-sm btn-success action-delivered" title="Mark as Delivered" disabled><i class="bi bi-check-lg"></i></button>
+                                </td>
+                            </tr>
+                            <tr data-status="cancelled" data-customer="peter-s">
+                                <td class="fw-bold">#1011</td>
+                                <td>Peter S.</td>
+                                <td>2025-11-14</td>
+                                <td>$18.99</td>
+                                <td><span class="badge bg-secondary">Cancelled</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary action-view-details" title="View Details" data-bs-toggle="modal" data-bs-target="#orderDetailsModal"><i class="bi bi-eye"></i></button>
+                                    <button class="btn btn-sm btn-success action-process" title="Cannot Process" disabled><i class="bi bi-x-octagon"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <nav aria-label="Order page navigation">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link" href="#">Next</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="modal fade" id="orderDetailsModal" tabindex="-1" aria-labelledby="orderDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="orderDetailsModalLabel">Order Details: #1015</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="bi bi-person-fill me-1"></i> Customer Information</h6>
+                            <p><strong>Name:</strong> Sarah K.<br>
+                            <strong>Email:</strong> sarah.k@example.com<br>
+                            <strong>Phone:</strong> (555) 111-2222</p>
+                            
+                            <h6><i class="bi bi-house-door-fill me-1"></i> Shipping Address</h6>
+                            <p>123 Main St,<br>
+                            Apt 4B,<br>
+                            Anytown, CA 90210</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="bi bi-info-circle-fill me-1"></i> Order Summary</h6>
+                            <p><strong>Order Date:</strong> 2025-11-19<br>
+                            <strong>Status:</strong> <span class="badge bg-danger">Pending Payment</span><br>
+                            <strong>Total Amount:</strong> $149.99</p>
+
+                            <h6><i class="bi bi-credit-card-fill me-1"></i> Payment Status</h6>
+                            <p class="text-danger fw-bold">Unpaid</p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <h6><i class="bi bi-list-task me-1"></i> Items Ordered</h6>
+                    <table class="table table-sm table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Noise-Cancelling Headphones</td>
+                                <td>1</td>
+                                <td>$149.99</td>
+                                <td>$149.99</td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-end fw-bold">Shipping:</td>
+                                <td>$0.00</td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-end fw-bold">Tax:</td>
+                                <td>$0.00</td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-end fw-bold">Grand Total:</td>
+                                <td class="fw-bold">$149.99</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success"><i class="bi bi-truck me-1"></i> Process Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const statusFilter = document.getElementById('statusFilter');
+            const ordersTableBody = document.querySelector('#orders-table tbody');
+            const orderRows = ordersTableBody.querySelectorAll('tr');
+            const orderDetailsModal = document.getElementById('orderDetailsModal');
+
+            // --- FILTERING LOGIC ---
+            function applyStatusFilter() {
+                const selectedStatus = statusFilter.value;
+
+                orderRows.forEach(row => {
+                    const rowStatus = row.getAttribute('data-status');
+                    
+                    const statusMatch = selectedStatus === 'all' || rowStatus === selectedStatus;
+
+                    if (statusMatch) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            }
+
+            // Attach event listener to the status filter dropdown
+            statusFilter.addEventListener('change', applyStatusFilter);
+            
+            // Initial call to apply filter on load
+            applyStatusFilter();
+
+
+            // --- MODAL POPULATION (Simulation) ---
+            orderDetailsModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                
+                // In a real app, you would pass the Order ID and fetch data from the server.
+                const orderID = button.closest('tr').querySelector('.fw-bold').textContent;
+                
+                const modalTitle = orderDetailsModal.querySelector('.modal-title');
+                modalTitle.textContent = `Order Details: ${orderID}`;
+                
+                // Note: The rest of the modal content remains static in this HTML simulation.
+                // In production, you would update the customer info, items table, and total dynamically here.
+            });
+            
+            // --- ACTION BUTTON LOGIC (Simulation) ---
+            ordersTableBody.addEventListener('click', function(e) {
+                const processButton = e.target.closest('.action-process');
+                const shipButton = e.target.closest('.action-ship');
+
+                if (processButton) {
+                    if (confirm("Confirm marking this order as 'Processing'?")) {
+                        // In a real app, update the database and refresh the row status.
+                        alert("Order marked as Processing!");
+                        // For demonstration: reload the page to simulate status change
+                        // window.location.reload(); 
+                    }
+                }
+                
+                if (shipButton) {
+                    if (confirm("Confirm marking this order as 'Shipped'?")) {
+                        // In a real app, trigger shipping notification/API call.
+                        alert("Order marked as Shipped! Waiting for delivery confirmation.");
+                    }
+                }
+                
+            });
+        });
+    </script>
+</body>
+</html>

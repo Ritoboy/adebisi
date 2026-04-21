@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADEBISI FOODS | Account Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --glass-blur: blur(15px);
+            --primary-accent: #1f8c2a;
+            --sidebar-width: 260px;
+            --text-dark: #1a1a1a;
+        }
+
+         body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Utility */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        /* A. Header Styling - UNIFORM */
+        .navbar {
+            background: rgba(255, 255, 255, 0.15) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand { font-weight: 800; letter-spacing: -1px; }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding-top: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-right: 1px solid var(--glass-border);
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+        .sidebar-link {
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            color: #333;
+            text-decoration: none;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover, .sidebar-link.active {
+            background: rgba(255, 255, 255, 0.3);
+            color: #000;
+            border-right: 4px solid #333;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 100px 30px 30px;
+            transition: 0.3s;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid var(--glass-border);
+            padding: 10px 20px;
+        }
+
+        .form-control:focus {
+            background: #fff;
+            box-shadow: none;
+            border-color: #8ec5fc;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 991px) {
+            .sidebar { left: -100%; }
+            .sidebar.active { left: 0; }
+            .main-content { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container-fluid px-4">
+            <button class="btn btn-sm d-lg-none me-2" onclick="toggleSidebar()">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+                        <a class="navbar-brand fs-3" href="home.html">ADEBISI<span class="text-success">FOODS</span></a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="me-3 d-none d-sm-inline">Hi, <strong>Jane Doe</strong></span>
+                <a href="login.html" class="btn btn-sm btn-dark rounded-pill px-3">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <aside class="sidebar" id="sidebar">
+        <a href="dashboard.html" class="sidebar-link">Order History</a>
+        <a href="addresses.html" class="sidebar-link">Address Book</a>
+        <a href="payment.html" class="sidebar-link">Payment Methods</a>
+        <a href="account_details.html" class="sidebar-link active">Account Details</a>
+        <a href="wishlist.html" class="sidebar-link">Wishlist</a>
+    </aside>
+
+    <main class="main-content">
+        <div class="container-fluid animate__animated animate__fadeIn">
+            <div class="mb-4">
+                <h2 class="fw-bold">Account Details</h2>
+                <p class="text-muted small">Update your personal information and security settings.</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="glass-card mb-4">
+                        <h5 class="fw-bold mb-4">Profile Information</h5>
+                        <form id="profileForm" onsubmit="handleProfileUpdate(event)">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control rounded-pill" value="Jane Doe" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control rounded-pill" value="jane.doe@example.com" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control rounded-pill" value="+234 812 345 6789">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Birthday</label>
+                                    <input type="date" class="form-control rounded-pill" value="1995-04-05">
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-dark rounded-pill px-4 py-2">Save Changes</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="glass-card border-danger border-opacity-25">
+                        <h5 class="fw-bold mb-4">Change Password</h5>
+                        <form id="passwordForm" onsubmit="handlePasswordUpdate(event)">
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <label class="form-label">Current Password</label>
+                                    <input type="password" class="form-control rounded-pill" placeholder="••••••••" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">New Password</label>
+                                    <input type="password" class="form-control rounded-pill" placeholder="New password" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Confirm New Password</label>
+                                    <input type="password" class="form-control rounded-pill" placeholder="Confirm new password" required>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-outline-dark rounded-pill px-4 py-2">Update Password</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mt-4 mt-lg-0">
+                    <div class="glass-card text-center py-5">
+                        <div class="mb-3">
+                            <img src="https://ui-avatars.com/api/?name=Jane+Doe&background=333&color=fff&size=128" class="rounded-circle shadow-sm" alt="User Avatar">
+                        </div>
+                        <h5 class="fw-bold mb-0">Jane Doe</h5>
+                        <p class="small text-muted mb-4">Member since April 2026</p>
+                        <button class="btn btn-sm btn-glass rounded-pill px-3" onclick="alert('Upload feature coming soon!')">Change Photo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content glass-card p-0 border-0">
+                <div class="modal-body text-center p-4">
+                    <div class="text-success mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                        </svg>
+                    </div>
+                    <h5 class="fw-bold mb-2">Updated!</h5>
+                    <p class="small text-muted mb-0">Your account details have been successfully saved.</p>
+                    <button type="button" class="btn btn-dark rounded-pill w-100 mt-4" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sidebar Toggle for Mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        // Form Submission Handlers
+        function handleProfileUpdate(event) {
+            event.preventDefault();
+            // Show the success modal (Instruction 4)
+            const myModal = new bootstrap.Modal(document.getElementById('successModal'));
+            myModal.show();
+        }
+
+        function handlePasswordUpdate(event) {
+            event.preventDefault();
+            alert("Password updated successfully. For security, you might be asked to log in again on your next visit.");
+        }
+    </script>
+</body>
+</html>
